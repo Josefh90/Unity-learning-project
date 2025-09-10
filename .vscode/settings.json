@@ -66,5 +66,5 @@
     "explorer.fileNesting.patterns": {
         "*.sln": "*.csproj"
     },
-    "dotnet.defaultSolution": "Unity learning project.sln"
+    "dotnet.defaultSolution": "Unity-learning-project.sln"
 }

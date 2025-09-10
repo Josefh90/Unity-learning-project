@@ -10,7 +10,7 @@ public class ObjectToProtect : Entity
         base.Awake();
         player = GameObject.FindFirstObjectByType<Player>().transform;
     }
-    
+
     protected override void Update()
     {
 
@@ -21,13 +21,20 @@ public class ObjectToProtect : Entity
     {
         // Additional flipping logic for the object to protect
 
-        if(player == null)
+        if (player == null)
             return;
 
         if (player.transform.position.x > transform.position.x && !facingRight)
             Flip();
         else if (player.transform.position.x < transform.position.x && facingRight)
             Flip();
+    }
+    
+    protected override void Die()
+    {
+        base.Die();
+        UI.instance.ShowGameOverUI();
+        // Additional logic for when the object to protect dies
     }
 
 }

@@ -42,11 +42,18 @@ public class Player : Entity
         if (isGrounded && canJump)
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
     }
-    
+
     public override void EnableMovement(bool enable)
     {
         base.EnableMovement(enable);
         canJump = enable;
- 
+
+    }
+    
+    protected override void Die()
+    {
+        base.Die();
+        UI.instance.ShowGameOverUI();
+        // Additional logic for when the player dies
     }
 }
